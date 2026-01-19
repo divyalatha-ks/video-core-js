@@ -4,6 +4,14 @@
   "description": "New Relic video tracking core library",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    },
+    "./test-utils": "./test-utils/index.js",
+    "./__mock__.js": "./__mock__.js"
+  },
   "scripts": {
     "build": "webpack --mode production",
     "build:dev": "webpack --mode development",
@@ -48,11 +56,10 @@
   "files": [
     "THIRD_PARTY_NOTICES.md",
     "dist",
-    "src",
+    "test-utils",
     "CHANGELOG.md",
     "LICENSE",
     "README.md",
-    "src",
     "__mock__.js",
     "!test"
   ],
